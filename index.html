@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Untuk Kamu ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:#0f0f14;
+color:white;
+overflow:hidden;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:1s;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+transform:scale(1.2);
+}
+
+.card{
+text-align:center;
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 25px rgba(255,105,180,0.2);
+max-width:600px;
+}
+
+button{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+border-radius:30px;
+background:pink;
+color:black;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{transform:scale(1.1);}
+
+.gallery{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.gallery img{
+width:150px;
+height:150px;
+object-fit:cover;
+border-radius:15px;
+cursor:pointer;
+}
+
+.fullscreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99;
+}
+
+.fullscreen img{
+max-width:90%;
+max-height:90%;
+border-radius:20px;
+}
+
+.heart,.flower{
+position:absolute;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{transform:translateY(-10vh) rotate(0deg);}
+to{transform:translateY(110vh) rotate(360deg);}
+}
+
+@keyframes pop{
+0%{transform:scale(0);opacity:0;}
+50%{transform:scale(1.5);opacity:1;}
+100%{transform:scale(1);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+<div class="card">
+<h1>Hai Kamu ❤️</h1>
+<p>Aku ada sesuatu buat kamu...</p>
+<button onclick="nextPage(1)">Buka Surat 💌</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page hidden">
+<div class="card">
+<h1>Surat Valentine 💖</h1>
+<p id="typingText"></p>
+<button onclick="nextPage(2)">Lihat Kenangan 📸</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page hidden">
+<div class="card">
+<h1>Kenangan Kita 📸</h1>
+
+<div class="gallery">
+<img src="foto1.jpeg" onclick="openImage(this.src)">
+<img src="foto2.jpeg" onclick="openImage(this.src)">
+<img src="foto3.jpeg" onclick="openImage(this.src)">
+<img src="foto4.jpeg" onclick="openImage(this.src)">
+</div>
+
+<p style="margin-top:15px;">
+Setiap foto punya cerita… dan aku selalu mau nambah cerita baru sama kamu ❤️
+</p>
+
+<button onclick="nextPage(3)">Lanjut 🤍</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page hidden">
+<div class="card">
+<h1>Untuk Kamu 🤍</h1>
+
+<p>
+Terima kasih sudah jadi bagian terindah dalam hidup aku.
+Semoga kita selalu bareng,
+hari ini, besok, dan seterusnya ❤️
+</p>
+
+<button onclick="peluk()">Peluk Aku 🤍</button>
+
+</div>
+</div>
+
+<script>
+
+function nextPage(step){
+document.getElementById("page"+step).classList.add("hidden");
+document.getElementById("page"+(step+1)).classList.remove("hidden");
+
+if(step===1){
+startTyping();
+startMusic();
+}
+}
+
+const text=`Hai kamu 🤍
+makasih ya sudah hadir di hidup aku dan bikin hari-hariku jadi lebih hangat. Mungkin kita nggak selalu sempurna, tapi setiap momen sama kamu selalu terasa spesial. Kamu adalah alasan aku tersenyum lebih sering dan merasa tenang tanpa harus jadi orang lain.
+
+Di hari valentine ini, aku cuma mau bilang… aku bersyukur punya kamu. Semoga kita terus bareng, saling jaga, saling kuat, dan terus nambah cerita indah ke depannya.
+
+Happy Valentine’s Day 🌹
+aku sayang kamu—hari ini dan seterusnya ❤️`;
+
+let i=0;
+function startTyping(){
+let speed=35;
+function typing(){
+if(i<text.length){
+document.getElementById("typingText").innerHTML +=
+text.charAt(i) === "\n" ? "<br><br>" : text.charAt(i);
+i++;
+setTimeout(typing,speed);
+}}
+typing();
+}
+
+function startMusic(){
+let music=document.getElementById("bgMusic");
+music.currentTime=59; // langsung reff
+music.volume=0;
+music.play();
+
+let fade=setInterval(()=>{
+if(music.volume<0.9){
+music.volume+=0.05;
+}else{
+clearInterval(fade);
+}
+},200);
+}
+
+function openImage(src){
+let div=document.createElement("div");
+div.className="fullscreen";
+div.onclick=()=>div.remove();
+div.innerHTML="<img src='"+src+"'>";
+document.body.appendChild(div);
+}
+
+function peluk(){
+for(let i=0;i<25;i++){
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+heart.style.fontSize="40px";
+heart.style.animation="pop 1s ease forwards";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),1000);
+}
+}
+
+for(let i=0;i<20;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(heart);
+}
+
+for(let i=0;i<20;i++){
+let flower=document.createElement("div");
+flower.className="flower";
+flower.innerHTML="🌸";
+flower.style.left=Math.random()*100+"vw";
+flower.style.animationDuration=(4+Math.random()*6)+"s";
+flower.style.fontSize=(18+Math.random()*22)+"px";
+document.body.appendChild(flower);
+}
+
+</script>
+
+</body>
+</html>
